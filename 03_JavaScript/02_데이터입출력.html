@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>입출력하기</title>
+    <style>
+        /*#nav{
+            position: fixed;
+            width: 200px;
+            height: 430px;
+            right: 80px;
+            top: 120px;
+            border: 1px solid red;
+            background-color: aqua;
+        }
+            */
+
+        .area{
+            width: 500px;
+            height: 300px;
+            border: 1px solid;
+        }
+        .aqua{
+            color: aqua;
+            
+        }
+    </style>
+</head>
+<body>
+    <!--
+        자바스크립트의 사용 목적
+
+        1. HTML요소 조작
+        2. AJAX ==> 서버개발을 배우고 난 후
+        3. 데이터 입 / 출력
+        4. SPA구현 ==> SpringBoot 배우고 난 후
+    -->
+    <h3>HTML 요소의 조작이 뭘까?</h3>
+    <button onclick="darkMode();">다크모드</button> <br>
+    <button onclick="lightMode();">라이트모드</button>
+
+    <div id="nav">
+        나는 div
+    </div>
+
+    <button onclick="hi();">버튼</button>
+
+    <script>
+        const bodyElement = document.querySelector('body');
+        function darkMode(){
+            bodyElement.style.background = 'black';
+            bodyElement.style.color ='white';
+        }
+        function lightMode(){
+            bodyElement.style.background = 'white';
+            bodyElement.style.color = 'black';
+        }
+        function hi(){
+            document.querySelector('#nav').style.display='none';
+        }
+        
+    </script>
+
+    <hr>
+
+    <!--
+        자바 스크립트를 사용할때 알아두어야 하는 객체 한가지!
+
+        window객체 : 브라우저 창이 하나 열릴때마다 하나씩 생성되는 객체
+        브라우저 창 안에 있는 모든 요소들의 최상위 객체 == 자바로 따지면 object
+
+    -->
+    
+    <script>
+       //window.alert('알람');
+       //window.console.log('출력');
+    </script>
+
+    <h3>document.write('출력하고자하는 문구')</h3>
+
+    <button onclick="documentWrite();">누르고싶지?</button>
+
+    <script>
+        function documentWrite(){
+            alert('테스트');
+            //document.write('하하하핳하하하하ㅏㅓㅁㅇ노마ㅣ와');
+            //document.write('');
+            const table =
+                "<table>" +
+                    "<tr>" +
+                        "<td>DB에서 조회해온 아이디" +
+                        "</td>" +
+                        "<td>DB에서 조회해온 닉네임" +
+                        "</td>" +
+                    "</tr>" +
+                "</table>";
+
+            document.write(table);
+        }
+    </script>
+    <h3>요소객체.innerHTNL/ innerText= '요소에 출력할 내용'</h3>
+    <div id="area1" class="area">
+        innerHTML / innerText <br>
+        요소(Element)의 값(Content)를 조작할 수 있는 속성 두가지 <br><br>
+
+        => get : 요소.innerHTML / innerText <br>
+        => set : 요소.innerHTML / innerText = '대입할 값';
+    </div>
+
+    <button id="btn1">버튼~~</button>
+    &gt; &lt;
+    <script>
+        // 1. 먼저 필요한 요소에 접근
+        const innerBtn = document.querySelector('#btn1'); 
+        //console.log(innerBtn);
+
+        //2. 선택된 요소의 이벤트 속성에 이벤트 헨들러(함수) 대입
+        innerBtn.onclick = function(){
+            //alert('asdasd');
+            // 1. div요소에 접근
+            const innerDiv = document.querySelector('#area1');
+            console.log(innerDiv);
+            console.dir(innerDiv);
+
+            //선택한 요소의 속성값을 get하고 싶다.
+            //.로 가져올수 있음
+            console.log("div요소의 id값 : " + innerDiv.id);
+            console.log(innerDiv.className);
+            console.log('------------------------------')
+            console.log(innerDiv.innerHTML);//태그 포함
+            console.log(innerDiv.innerText);// 포함 X
+
+            //요소의 property에 set하는 방법
+            innerDiv.innerHTML = '<b>inerrHTML 속성 값 변경 </b>';
+            //innerDiv.style.color = 'aqua';
+            innerDiv.className = 'aqua';
+
+        }
+    </script>
+
+    <hr> 
+
+    <h2>입력받는 방법!</h2>
+    
+    <h3>window.confirm('질문내용')</h3>
+    <pre>
+        comfirm() 호출 시 인자로 전달한 '질문 내용'과 확인/ 취소 버튼이 존재하는 창이 뜸
+        <br>
+        확인 버튼을 클릭 시 true값 반환, 취소 버튼 클릭시 false값 반환 
+    </pre>
+
+    <button onclick="check();">버튼</button>
+    <div id="area2" class="area">
+
+    </div>
+
+    <script>
+        function check(){
+            const value = confirm('졸리면 확인, 아니면 취소를 눌러보세요~')
+            console.log(value); //반환값 true/flase
+            const divEl = document.querySelector('#area2');
+            console.log(divEl);
+            //1번 변수명을 적는다
+            //2번 .로 참조한다
+            //3번 속성명을 적는다.
+            //4번 대입연산자를 적는다.
+            //5번 대입할 값을 적음
+            if(value){
+                divEl.innerHTML = '<div style="color:red">정신차렷!!</div>';
+            }else{
+                divEl.innerHTML = '<div>안졸린데용</div>';
+            }
+
+        };
+
+        function fn1(){
+
+        }
+
+
+    </script>
+
+    <h3>수량</h3>
+
+    <button onclick="minus();">-</button>
+    <span id="count">0</span>개
+    <button onclick="plus();">+</button>
+
+    <script>
+        function minus(){
+            const minusEl = document.querySelector('#count');
+            //console.log(minusEl);
+            minusEl.innerText -= 1;
+        }
+        function plus(){
+            const plusEl = document.querySelector('#count');
+            plusEl.innerText = Number(plusEl.innerText) +1;
+        }
+
+
+    </script>
+
+    <hr>
+
+    <h3>2) window.prompt('질문내용')</h3>
+
+    <pre>
+        prompy() 호출 시 '질문 내용'과 사용자가 값을 입력할 수 있는
+        input 요소와 확인 / 취소 버튼이 보여지는 창 생성 <br>
+
+        -확인 버튼 클릭시 텍스트 상자에 입력한 값을 반환 <br>
+        -취소 버튼 클릭시 null값을 반환
+    </pre>
+
+    <ul id="parent"></ul>
+    <button onclick="createEl();">버튼ㅁ</button>
+
+    <script>
+        function createEl(){
+            const num = prompt('숫자를 입력해주세요');
+            //console.log(num);
+            const parent = document.querySelector('#parent')
+
+            for(let i=0; i<num; i++){
+                parent.innerHTML += '<li>자식</li>';
+            }
+        }
+
+    </script>
+
+
+    <h3>4) input요소.value</h3>
+
+    <input type="text" id="input-text"> <br>
+    <label id="msg"></label> <br>
+    <button onclick="validation();">날쏘고가라</button>
+    
+
+    <script>
+        function validation(){
+            const el = document.querySelector('#input-text');
+            console.dir(el);
+            const labelEl = document.querySelector('#msg');
+            labelEl.style.fontSize = '11px';
+            if(el.value.length > 10){
+                labelEl.innerHTML +='너무 길어서 쓸수 없어요';
+                labelEl.style.color ='red';
+            }else{
+                labelEl.innerHTML ='참 잘했어요';
+                labelEl.style.color ='aqua'
+            }
+
+        }
+    </script>
+
+
+    <hr>
+
+    <div id="color" class="area" style="background-color: yellowgreen"></div>
+    <!-- MyBatis CRUD 하루에 한 번 씩 완성하기-->
+     <button onclick="selectById();">할건하 자</button>
+
+    <script>
+        function selectById(){
+            const area1 = document.querySelector('#color');
+            const area2 = document.getElementById('color');
+                    //    document.getElementsByClassName();
+                    //    document.getElementsByTagName();
+
+            //console.log(area1);
+           // console.log(area2);
+           // area1.style.background = 'yellow';
+            console.log(area1.style.background);
+            console.log(area1.style.background == 'yellowgreen');
+            
+            if(area1.style.background == 'yellowgreen'){
+                 console.log(area1.style.background);
+                area1.style.background = 'aqua';
+            }else if(area1.style.background == 'aqua'){
+                 console.log(area1.style.background);
+                area1.style.background = 'red';
+            }else{
+                 console.log(area1.style.background);
+                area1.style.background='yellowgreen';
+            }
+           
+            
+            
+
+        }
+    </script>
+
+
+    <h3>태그명으로 요소들 접근</h3>
+
+
+    <ul>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+        <li>4</li>
+        <li>5</li>
+    </ul>
+
+    <button onclick="tag();">태그명으로 접근하기</button>
+
+    <script>
+        function tag(){
+            const arr = document.querySelector('li');  //조건에 맞은 요소 첫번째를 반환 (querySelectorAll을 호출하면 다받을수 있다)
+            const lis = document.getElementsByTagName('li'); // 요소 전재를 반환
+        
+            console.log(arr);
+            console.log(lis);
+            
+            let redColor =100;
+            for(let i = 0; i < arr.length; i++){
+                arr[i].style.backgroundColor = 'rgb('+redColor+',180,180)';
+                redColor += 30;
+            }
+        }
+    </script>
+
+    <hr>
+
+    <h3>name속성으로 접근해보기</h3>
+
+    <form action="요청받아줄 서버" method="GET">
+        <fieldset>
+            <legend>동물등록</legend>
+            <input type="checkbox" name="animal" value="펭귄">펭귄
+            <input type="checkbox" name="animal" value="기린">기린
+            <input type="checkbox" name="animal" value="하마">하마
+            <input type="checkbox" name="animal" value="악어">악어
+            
+            <button type="button" onclick="checkAnimal();">버튼</button>
+        </fieldset>
+    </form>
+
+
+    <script>
+        function checkAnimal(){
+            const animals = document.getElementsByName('animal');
+            console.log(animals[0].checked);
+            let checkMenu = ''
+            
+          /*  for(let i = 0; i< animals.length; i++){
+                if(animals[i].checked){
+                    checkMenu += ' ' + animals[i].value;
+
+                }
+            }
+            if(checkMenu != ''){
+                alert('선택하신 동물은 ' + checkMenu + '입니다.');
+            }*/
+
+            const array = [...animals];
+            const selected = [...animals].filter(e => e.checked).map(e=>e.value);
+            alert(`선택한 동물은 ${selected}`);
+        }
+
+        console.log(+"a");
+        // 거짓같은 값 
+        // 0, 0.0, '', "", null, undefined, NaN, false
+        // 자바스크립트는 오류가 많아서 항상 log로 출력을 검사해보고 프로그래밍해야된다
+    </script>
+
+
+    
+
+
+    
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>내일까지하고 실습</title>
+    <style>
+        body{
+            background-color: black;
+            color: white;
+        }
+
+        #bg-color{
+            border : 50px solid aqua;
+            padding: 30px;
+            background-color: wheat;
+            width : 50%; /*div요소의 content영역의 가로길이를 부모 요소의 50%로 지정*/
+            box-sizing: border-box;
+            /*가로길이 설정을 border영역까지 포함하는 속성*/
+        }
+        #bg-image{
+            border: 1px solid red;
+            width: 70%;
+            height: 800px;
+            background-image: url("https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTEyMTZfMTgx%2FMDAxNzY1ODQ3NDA0MDE3.xkaxBEK1ff0jCPX1vext2wP2BZZLHvPuTTHN-phtNAcg.D9PArA46fVVZ2jeDcfjDlKxTae6wzYk2fsCV9X22Ck4g.JPEG%2Fd0b398d8ae76e4d1a623e439853a8086.jpg&type=a340");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: auto;
+            background-attachment: fixed;
+
+
+            &:active{
+                background-image: url("https://search.pstatic.net/common/?src=http%3A%2F%2Fcafefiles.naver.net%2FMjAxNzA4MjFfMjM2%2FMDAxNTAzMzE1MjgyMjk5.neeFsyv-aUiVH9Bvbc7BL3hgy9E8TK77g8VMvs8leSwg.tUshQZoeBEIH4oAyusgrxl5HwY73tjG4Ase1iy-Mv0cg.JPEG.lovebear15%2FexternalFile.jpg&type=a340");
+            }
+
+            &:hover{
+                cursor: pointer;
+            }
+
+
+            .test{
+                border : 10px dashed white;
+                margin: 40px;
+                padding: 40px;
+                background-color: antiquewhite;
+            }
+            #div1{
+                background-clip: border-box;
+            }
+            #div2{
+                background-clip: padding-box;
+            }
+            #dive{
+                background-clip: content-box;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <h1>배경관련 스타일(background-)</h1>
+
+    <h3>background-color : 배경색을 지정하는 속성</h3>
+
+    <div id="bg-color">7분 있으면 쉬는시간 이지롱~</div>
+
+    <hr>
+
+    <h3>배경으로 이미지 넣기</h3>
+    <pre>
+        선택자{
+            background-img : url(이미지경로);
+            background-repeat : repeat/ repeat-x/ repeat-y/ no-repeat
+            background-size : auto/ contain/ over/ 숫자(%)
+            background-position : left / right / center;
+                                  top / center / bottom;
+            background-attachment : scroll/ fixed;
+        }
+    </pre>
+    <div id="bg-image">ss</div>
+
+    <hr>
+
+    <h3>background-clip: 배경범위 지정</h3>
+
+    <div id="div1" class="test">
+        좋은 일도 
+        좋지 않은 일도 
+        누구에게나 닥칠 수 있다. 
+        그리고 만약 그러한 상황에 놓였다면,
+        이때는 어쩌면 
+        나의 진짜 인연을 가려내는 
+        타이밍이 될지도 모른다. 
+        정말 좋은 인연은, 
+        오래도록 함께해야 하는 인연은, 
+        결코 나의 상황에 따라 
+        태도가 달라지지 않는다. 
+    </div>
+    <div id="div2" class="test">
+         좋은 일도 
+        좋지 않은 일도 
+        누구에게나 닥칠 수 있다. 
+        그리고 만약 그러한 상황에 놓였다면,
+        이때는 어쩌면 
+        나의 진짜 인연을 가려내는 
+        타이밍이 될지도 모른다. 
+        정말 좋은 인연은, 
+        오래도록 함께해야 하는 인연은, 
+        결코 나의 상황에 따라 
+        태도가 달라지지 않는다. 
+    </div>
+    <div id="div3" class="test">
+         좋은 일도 
+        좋지 않은 일도 
+        누구에게나 닥칠 수 있다. 
+        그리고 만약 그러한 상황에 놓였다면,
+        이때는 어쩌면 
+        나의 진짜 인연을 가려내는 
+        타이밍이 될지도 모른다. 
+        정말 좋은 인연은, 
+        오래도록 함께해야 하는 인연은, 
+        결코 나의 상황에 따라 
+        태도가 달라지지 않는다. 
+    </div>
+    
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>    
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+
+    <style>
+      #wrap{
+            width: 1200px;
+            height: 400px;
+            margin: auto;
+            box-shadow: 1px 2px 12px lightgrey;
+        }
+        .card{
+            width: 350px;
+            height: 400px;
+            padding: 10px;
+            padding-bottom: 5px;
+            display: inline-block;
+
+            &:hover{
+                box-shadow: 1px 2px 6px lightgrey;
+            }
+        }
+
+        .card img{
+            width: 100%;
+            height: 330px;
+
+        }
+        .card h4{
+            font-weight: 600;
+            font-size: 17px;
+        }
+        .card h2{
+            font-weight: 700;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div id="area1" class="area"></div>
+    <button onclick="piel();">버튼</button>
+
+    <script>
+        function piel(){
+            const titles =[
+                { "image" : "https://cdn-optimized.imweb.me/upload/S20240510bb273a9dcaf2f/8348da8dddd98.png?w=800",
+                  "title" : "[닥티피엘 선물세트] 아토샤워헤드 화이트",
+                  "price" : "92,800원"
+                },{
+                  "image" : "https://cdn-optimized.imweb.me/upload/S20240510bb273a9dcaf2f/677d24bfbb229.png?w=800",
+                  "title" : "★특별 이벤트★ 닥티피엘 풀세트 특별 할인가",
+                  "price" : "94,800원"
+                },{
+                  "image" : "https://cdn-optimized.imweb.me/upload/S20240510bb273a9dcaf2f/86bdd8a3b0a2d.png?w=800",
+                  "title" : "욕실 베스트 1+1세트 ★닥티피엘 샤워기",
+                  "price" : "54,800원"
+                }
+            ];
+            const el = titles.map(t => `<div class="card">
+                                        <img src = "${t.image}"/>
+                                        <h4>${t.title}</h4>
+                                        <h2>${t.price}</h2>
+                                        </div>`).join('');
+            document.querySelector('#area1').innerHTML = el;
+        
+        }
+    </script>
+   
+</body>
+</html>

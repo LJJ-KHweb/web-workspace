@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>해더1번</title>
+    <style>
+
+    #header_1{
+        width: 1200px;
+        display: flex;
+          border-bottom: 1px solid #efefef;
+    }
+    #header_bar_1{
+        width: 240px;
+        height: 63px;
+        display: flex;
+        align-items: center;
+       
+
+    }
+    #header_bar_1 > h1{
+        width: 140px;
+        font-size: 24px;
+        margin-right: 2px;
+    }
+    #header_bar_1 > a{
+        padding-left: 2px;
+        width: 50px;
+        text-decoration: none;
+        color: black;
+        border-left: 1px solid #eeeeee;
+    }
+    #header_bar_2{
+        width: 600px;
+
+    }
+    #header_bar_3{
+        width: 400px;
+        display: flex;
+        
+        align-items: center;
+        justify-content: flex-start;
+        
+    }
+    #search-form{
+        display: flex;
+        
+    }
+    #search_text{
+        width:250px;
+        
+    }
+    #search_text> input{
+        font-size: 10px;
+    }
+    
+
+    #search-text> input{
+        font-size: 22px;
+        border: 0.1px solid #eeeeee;
+        
+    }
+    #button-search{
+        background-image: url("data:image/png;base64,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");
+        width : 30px;
+        height : 30px;
+        background-size:cover;
+        &:hover{
+            cursor: pointer;
+        }
+    }
+    #login_button{
+        width:100px;
+        margin-left: 30px;
+   
+     
+    }
+    #btn_1{
+        border: 1px solid black;
+        background-color: white;
+        &:hover{
+            cursor: pointer;
+        }
+        
+    }
+
+    
+    
+
+    </style>
+</head>
+<body>
+    <header>
+        <div id="header_1">
+            <div id="header_bar_1">
+                <h1>NAVER 웹툰</h1>
+                <a href="#">웹소설</a>
+                <a href="#">시리즈</a>   
+            </div>
+            <div id="header_bar_2"></div>
+            <div id="header_bar_3">
+                <form action="search" method="get" id="search-form">
+                <div id="search-text">
+                    <input type="text" name="query" placeholder="제목/작가로 검색" >
+                </div>
+                <div id="search-btn">
+                    <button id = button-search></button>
+                </div>
+                <div id="login_button">
+                    <button id="btn_1">로그인</button>
+                </div>
+            </div>
+            <div id="header_bar_4"></div>
+                 
+        </div>
+        <div id="header_2">
+
+        </div>
+        <div id="header_3">
+
+        </div>
+    </header>
+</body>
+</html>

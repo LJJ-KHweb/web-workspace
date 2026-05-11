@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+
+    <style>
+        div, header, nav, main, footer{
+            border: 1px solid aqua;
+            box-sizing: border-box;
+        }
+        #wrap{
+            width: 1200px;
+            height: 1000px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        #header{
+            flex: 2;
+            display: flex;
+            
+        }
+
+        nav{
+            flex: 0.5;
+        }
+        main{
+            flex: 5.5;
+            display: flex;
+        }
+        footer{
+            flex: 2;
+        }
+        #header_1{
+            display: flex;
+        }
+        #bar_1{
+            display: flex;
+            flex-direction: column;
+
+        }
+        
+    </style>
+    <link rel="stylesheet" href="header_1.css">
+</head>
+<body>
+    <div id="wrap">
+        <header>
+            <div id="header_1">
+                <div id="header_bar_1">
+                    <h1>NAVER 웹툰</h1>
+                    <a href="#">웹소설</a>
+                    <a href="#">시리즈</a>   
+                </div>
+                <div id="header_bar_2"></div>
+                <div id="header_bar_3">
+                    <form action="search" method="get" id="search-form">
+                <div id="search-text">
+                    <input type="text" name="query" placeholder="제목/작가로 검색" >
+                </div>
+                <div id="search-btn">
+                    <button id = button-search></button>
+                </div>
+                <div id="login_button">
+                    <button id="btn_1">로그인</button>
+                </div>
+            </div>
+            <div id="header_2">
+                
+            </div>
+            <div id="header_3">
+
+            </div>
+        </header>
+        <nav></nav>
+        <main></main>
+        <footer></footer>
+    </div>
+    
+</body>
+</html>

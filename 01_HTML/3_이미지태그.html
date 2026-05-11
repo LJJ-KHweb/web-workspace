@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3_이미지태그</title>
+    <style>
+        #election:hover{
+            cursor : pointer;
+            transition: transform 400ms ease-in-out;
+            transform: scale(1.2);
+        }
+        #cat2:hover{
+            cursor : pointer;
+            transition: transform 400ms ease-in-out;
+            transform: scale(3);
+        }
+
+    </style>
+</head>
+<body>
+    <h2>이미지 관련 태그</h2>
+    <img id = "election" width = "150" src=https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTExMDhfMTI4%2FMDAxNzYyNTU2NzI2MzU2.DcZ0wz1nJ49sJnG-KJLF4te23NeG0fiK6ugYsmSLPgsg.dOhRCJw1oh7e78uM7CnyWCis5KMU4k8TypfCT8BM_wog.JPEG%2F1762556726024.jpg&type=a340 alt="">
+    <br>
+    <img width="150" height="150" alt="고양이" src=image/cat1.jpg alt="">
+    <img width="150" height="150" alt="고양이" src=image/cat2.jpg alt="">
+    <img width="150" height="150" alt="고양이" src=image/cat3.jpg alt="">
+    <br />
+    <img width="150" height="150" alt="강아지" src=image/dog1.jpg alt="">
+    <img width="150" height="150" alt="강아지" src=image/dog2.jpg alt="">
+    <img width="150" height="150" alt="강아지" src=image/dog3.jpg alt="">
+
+    <!--
+        img src="이미지의 경로"
+            alt="이미지의 대한 설명"
+            width="가로길이"
+            height="세로길이"
+
+    -->
+    <hr />
+    <p>
+        alt <br>
+        -사진의 경로가 존재하지 않거나 표현할 수 없을 때 대체 텍스트 <br>
+        -스크린리터에서 이미지를 읽어주는 설명문구 <br>
+        웹접근성 => 사용자의 신체적, 지역, 나이, 지식을 수준을 고려해 <br>
+        가능한 최대한 많은 이용자가 불편함 없이 이용할 수 있도록 구현한 것
+    
+    </p>
+    <h4> width와 height 속석</h4>
+    <p>
+        요소의 가로, 세로길이 조절하는 속성<br>
+        고정길이(px), 가변길이(%)로 지정이 가능하다
+
+    </p>
+
+    <h4>기본단위 == px</h4>
+    <!-- 
+        행 복사 : ALT + Shift + 위 아래 방향키
+        행 이동 : Alt + 위 아래 방향키
+        행 삭제 : Ctrl + x(삭제는 아니고 잘라내기
+    -->
+
+    <img src="image/cat1.jpg" alt="동물" height="150%" width="150%">
+    <img id="cat2" src="image/cat2.jpg" alt="동물" height="150%" width="150%">
+    <img src="image/cat3.jpg" alt="동물" height="150%" width="150%">
+    <img src="image/dog1.jpg" alt="동물" height="150%" width="150%">
+    <img src="image/dog2.jpg" alt="동물" height="150%" width="150%">
+    <img src="image/dog3.jpg" alt="동물" height="150%" width="150%">
+    <!-- 부모요소의 크기가 바뀌더라도 크기변경이 일어나지 않음-->
+     <h3>
+        미디어 관련 태그
+     </h3>
+     <audio src = ""></audio>
+     <video src = ""></video>
+     <!--
+        src : 미디어 파일 및 오디오 파일의 결로
+        controls : 플레이어를 보일까 말까
+        autoplay: 자동재생을 할까 말까
+        loop : 반복을 할까 말까
+        post: 썸내일 이미지를 지정
+     -->
+    <hr />
+    <br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

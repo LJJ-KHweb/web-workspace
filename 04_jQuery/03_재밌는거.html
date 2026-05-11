@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>jQuery</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary " data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Link</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Dropdown
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+    
+    <h1>AJAX</h1>
+
+    <pre>
+        Asynchronous JabaScript And XML
+    </pre>
+
+    <!--
+        시군명, 사업장명, 소재지도로명주소
+    
+        SIGUN_NM,BIZPLC_NM,REFINE_ROADNM_ADDR
+    -->
+
+    <div id="cafe-result">
+        <table class="table table-hover table-dark table-borderless">
+            <thead>
+                <tr>
+                    <th width="300">지역</th>
+                    <th width="300">카페명</th>
+                    <th width="600">주소</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+
+    </div>
+    <button onclick="left();" class="btn btn-lg btn-outline-success btn-outline-dark">이전</button>
+    <button onclick="next();" class="btn btn-lg btn-outline-success btn-outline-dark">다음</button>
+ 
+    <div class="card" style="width: 18rem;">
+    <img src="https://naverpa-phinf.pstatic.net/MjAyNjA0MTZfMTM1/MDAxNzc2MzI3MDM5MDEy.kTcZHeGNbOAs1i2nH2JLFyyWkPh7YCU9lhxNwuSrmXIg.m64fArowecWLvwULifFGEroGq1F7v0SbwVTgvOGrR5Ag.JPEG/shinchan_ko_s32_342-228_17763270390056079162454034921846.jpg" class="card-img-top" alt="...">
+     <div class="card-body">
+    <h5 class="card-title">Card title</h5>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+     </div>
+    </div>
+    <!-- Button trigger modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+  Launch demo modal
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+  <label for="exampleFormControlInput1" class="form-label">Email address</label>
+  <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+</div>
+<div class="mb-3">
+  <label for="exampleFormControlTextarea1" class="form-label">Example textarea</label>
+  <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+    <script>
+         let page = 1;
+        
+           
+            requestCafe();
+            function next(){
+                page++;
+                requestCafe(page);
+            };
+            function left(){
+                if(page>1){
+                page--;
+                requestCafe(page);
+                }
+            }
+            function requestCafe(pageNo){
+                if(!pageNo) pageNo=1;
+                $.ajax({
+                url : 'https://openapi.gg.go.kr/Genrestrtcate?Type=json&pSize=10&KEY=14fa7169a76c4aff9b5c6df189f590a4&pIndex='+ pageNo,
+                dataType : 'json', 
+                success : result => {
+                    //console.log(result.Genrestrtcate[1].row);
+                    const cafes = result.Genrestrtcate[1].row;
+                    //console.log(cafes)
+                    /*
+
+                    console.log(cafes[0].BIZPLC_NM);
+                    console.log(cafes[0].SIGUN_NM);
+                    console.log(cafes[0].REFINE_ROADNM_ADDR);
+                    
+                    const name = cafes[0].BIZPLC_NM;
+                    const sigunName = cafes[0].SIGUN_NM;
+                    const address = cafes[0].REFINE_ROADNM_ADDR;
+
+                    
+                    const el = `<tr>
+                                    <th>${name}</th>
+                                    <th>${sigunName}</th>
+                                    <th>${address}</th>
+                                </tr>`;
+                    document.querySelector('tbody').innerHTML = el;
+                    */
+
+                    const el = cafes.map(e => `<tr>
+                                                <th>${e.SIGUN_NM}</th>
+                                                <th>${e.SIGUN_NM}</th>
+                                                <th>${e.REFINE_ROADNM_ADDR}</th>
+                                            </tr>`).join('');
+                     document.querySelector('tbody').innerHTML = el;
+                    
+                }
+            });
+
+            }
+            $(function(){
+                requestCafe(page);
+            })
+
+
+            
+
+        /*fetch('https://openapi.gg.go.kr/Genrestrtcate?Type=json')
+        .then(e =>{
+            console.log(e);
+            e.json();
+        }).then(e =>{
+            console.log(e);
+            e.json
+        })
+            */
+    </script>
+
+    <hr>
+
+    <button type="button" id="show" class="btn btn-primary">SHOW</button>
+    <button type="button" id="hide" class="btn btn-secondary">HIDE</button>
+    <button type="button" id="toggle" class="btn btn-success">TOGGLE</button>
+    <button type="button" id="fadeIn" class="btn btn-danger">FADEIN</button>
+    <button type="button" id="fadeOut" class="btn btn-warning">FADEOUT</button>
+    <button type="button" id="fadeToggle" class="btn btn-info">FADETOGGLE</button>
+    <br>
+    <img src="https://naverpa-phinf.pstatic.net/MjAyNjA0MjNfNzUg/MDAxNzc2OTE3Nzc4NDY2.CXD1nZ9snVNzcnCPdNom_5QL8MQz3aPBCr5t-WW1Qqgg.tHw1xrKejmobJqgneT5bUS_8E50jooIp8rmlsc9tCGUg.JPEG/shinchan_ko_rb380_342-228_17769177784531835528144828660617.jpg" 
+        alt="흰둥이" 
+        width="400" 
+        height="300" 
+        id="andar">
+
+    <script>
+        $(function(){
+            $('#hide').click(function(){
+                $('#andar').hide(5000);
+            });
+            $('#show').click(function(){
+                $('#andar').show(3000);
+            });
+            $('#toggle').click(function(){
+                $('#andar').toggle(500);
+            });
+            $('#fadeIn').click(function(){
+                $('#andar').fadeIn(1000);
+            });
+            $('#fadeOut').click(function(){
+                $('#andar').fadeOut(1000);
+            });
+            $('#fadeToggle').click(function(){
+                $('#andar').fadeToggle(300);
+            });
+        });
+    </script>
+
+    <hr>
+
+    <h4>글자수세기 예제</h4>
+
+
+    <div style="border: 1px soild rgba(0, 0, 0, 0.2);">
+        <br>
+        40자 이내로 입력하세요. <br>
+        <hr>
+        <textarea id="content"
+                  cols="40"
+                  rows="10"
+                  style="resize:none"
+                  maxlength="40"></textarea>
+        <hr>
+        <br>
+        <span id="count">0</span>/40
+        <br>
+
+    </div>
+
+    <script>
+        $(function(){
+            $('#content').keyup(e => {
+                //console.log(e.target.value.length);
+                //$('#count').html(e.target.value.length);
+            })
+        })
+    </script>
+
+    <hr>
+
+
+    <button onclick="letsGo();" >곤드레만드레밥보기</button>
+
+    <div style="padding : 100px" id="busan">
+    
+
+    </div>
+
+     <button onclick="next2();">버어어어엉어어어어튼</button>
+    <script>
+        let pageNo = 1;
+        function next2(){
+            pageNo++;
+            legsGo(pageNo);
+            
+        }
+        function letsGo(){
+            $.ajax({
+                url : 'https://apis.data.go.kr/6260000/FoodService/getFoodKr?serviceKey=e709bd20a5bf6bd9a618ce0c21cb1bd827931622120918517aeb919bbf63fc4c&numOfRows=10&resultType=json&pageNo='+pageNo++,
+                dataType : 'json',
+                success : e =>{
+                    console.log(e);
+                    const items = e.getFoodKr.item;
+                    console.log(items);
+                    console.log(e.getFoodKr);
+                    const el = items.map(e =>`
+                                              <div style="display:flex; width: 100%; height: 100%">
+                                                <div style="flex:2; padding: 7px">
+                                                    <img src="${e.MAIN_IMG_NORMAL}" width="100%" height="100%"/>
+                                                </div>
+                                                <div style="flex:8; padding: 7px;">
+                                                    <h4>가게명 : ${e.MAIN_TITLE}</h4>
+                                                    <p>대표메뉴 : ${e.RPRSNTV_MENU} </p>
+                                                    <div>
+                                                        ${e.ITEMCNTNTS}
+                                                    </div>
+                                                </div>
+                                              </div>
+                                              `).join('');
+                    document.querySelector('#busan').innerHTML =el;
+                }
+
+                
+            });
+
+        }
+       
+        
+    </script>
+
+    <!--
+        jQuery : 자바스크립트 라이브러리
+        
+        요소 선택 하는 방법 : $('CSS선택자')
+        Content 영역 변경하는 법 : html()
+        Style 변경하는 법 : css()
+        EventHandler 다는법(Click) : click()
+        Input요소 value속성 접근하는법 : val()
+            
+            
+    -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

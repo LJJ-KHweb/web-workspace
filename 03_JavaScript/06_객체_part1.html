@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>객체_PART1</title>
+
+    <style>
+        body{
+            background-color: black;
+            color :white;
+            font-weight: 700;
+            font-size: 17px;
+        }
+        .area{
+            background-color: aqua;
+            color: black;
+            border: 1px solid red;
+        }
+        .small{
+            height: 300px;
+        }
+        .big{
+            height: 500[x];
+        }
+        *{
+            margin: 0;
+            padding: 0;
+
+        }
+        div{
+            box-sizing: border-box;
+        }
+        #wrap{
+            width: 1200px;
+            height: 400px;
+            margin: auto;
+            box-shadow: 1px 2px 12px lightgrey;
+        }
+        .card{
+            width: 230px;
+            height: 360px;
+            padding: 10px;
+            padding-bottom: 10px;
+            display: inline-block;
+
+            &:hover{
+                box-shadow: 1px 2px 6px lightgrey;
+            }
+        }
+
+        .card img{
+            width: 100%;
+            height: 300px;
+
+        }
+        .card h4{
+            font-weight: 600;
+            font-size: 17px;
+        }
+        .card p{
+            font-size : 14px;
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>객체</h1>
+    <p>
+        property(속성)+ value(속성값)를 한쌍으로 저장하는 자료구조 <br>
+        여러개의 속성을 하나의 변수에 담을 수 있게 사용하는 데이터 타임 <br><br>
+
+        자바로 따지면 => DTO / VO / Map
+
+        -객체는 중괄호 {}를 사용해서 선언 <br>
+        중괄호 안에 객체 가져야할 속성(Property)를 정의함 <br>
+        참고로 속성값은 모든 자료형 전부 가능
+    </p>
+
+    <div id="area" class="area big"></div>
+    <button onclick="createObj();">자바스크립트 객체 별거 없네</button>
+    <br><br><br>
+
+    <script>
+        function createObj(){
+            //네이버 웹툰
+            //데이터베이스 -> 웹툰(테이블) -> 웹툰의 정보를 저장
+            /*
+                WebToon TABLE
+                WEBTOON_NO | WEBTOON_NAME | WEBTOON_AUTHOR | DAY_OF_THE_WEEK | COOKIE
+                ---------------------------------------------------------------------
+                    1      |    캐슬2     |     정연        |   수요일        |     3
+                    ...
+                    ...
+                    ...
+                    ...
+                ---------------------------------------------------------------------
+                WebToon
+                private int WebtoonNo;
+                private String WebtoonName;
+                private String WebtoonAuthor;
+                private String dayOfTheWeek;
+                private int Cookie;
+
+                Webtoon castle = new Webtoon(1, "캐슬2", "정연", "수요일", 3);
+
+            */
+            //웹툰정보 DB에서 조회해옴
+            //웹툰번호 - 1      number
+            //웹툰제목 - 캐슬2  string
+            //작가님 - 정연     string
+            //요일  - 수요일    string
+            //쿠키  - 3         number
+
+
+            const array =[
+                1,
+                '캐슬2',
+                '정연',
+                '수요일',
+                3
+            ];
+
+            const castle = {
+                "webtoonNo" : 1,
+                "webtoonName" : "캐슬2",
+                "webtoonAuthor" : "정연",
+                "dayOfTheWeek" : "수요일",
+                "cookie"    : 3
+            };
+            
+            console.log(array);
+            console.log(castle);
+
+            const area = document.querySelector('#area');
+            area.innerHTML = `배열 : ${array} <br>
+                              객체 : ${castle} <br>
+                              <strong>1번방법</strong><br>
+                              웹툰 번호 : ${castle.webtoonNo}<br>
+                              제목 : ${castle.webtoonName}<br>
+                              작가 : ${castle.webtoonAuthor}<br>
+                              <strong>2번방법</strong><br>
+                              요일 : ${castle["dayOfTheWeek"]}<br>
+                              쿠키 : ${castle["cookie"]}<br>
+                              `;
+
+        }
+    </script>
+
+    <div id="wrap">
+        
+    </div>
+    <button onclick="webtoon();">웹툰봐야징</button>
+    
+    <script>
+        function 요청보내는함수(){
+            //controller에게 가서 뭐 받아옴
+        }
+
+
+
+        function webtoon(){
+            //요청보내는함수
+
+
+        
+
+        const webtoons = [
+        {  "image" : "https://image-comic.pstatic.net/webtoon/850103/thumbnail/thumbnail_IMAG21_d4a4a73c-a07c-4c17-bdbc-bc4b8e873792.jpg",
+           "title" : "이세계에서 유부남된 썰",
+           "author" : "판테라 팀 포레스트/ 김혜령/ 베르헤"
+        }, {
+            "image" : "https://image-comic.pstatic.net/webtoon/849744/thumbnail/thumbnail_IMAG21_59874523-9c8a-4edd-8810-a3a06bf16f4b.jpg",
+            "title" : "소녀 구원대행",
+            "author" : "한기주 / 도하예"
+        },{
+            "image" : "https://image-comic.pstatic.net/webtoon/828715/thumbnail/thumbnail_IMAG21_8957548a-2eb2-4ddf-a50e-dbc7fddc16a7.jpg",
+            "title" : "절대회기",
+            "author" : "JP/박진환/장영훈"
+         },{
+            "image" : "https://image-comic.pstatic.net/webtoon/783053/thumbnail/thumbnail_IMAG21_1135578a-87ec-48ba-b2c5-c7b93b21f91c.jpg",
+            "title" : "김부장",
+            "author" : "박만사, 남자의 이야기"
+         },{
+            "image" : "https://image-comic.pstatic.net/webtoon/616239/thumbnail/thumbnail_IMAG21_b412e69f-b6dc-40eb-b022-0f2c0991389b.jpg",
+            "title" : "윌유메리미",
+            "author" : "마인드C"
+         }
+        ];
+        const el =webtoons.map(w=>`<div class="card">
+                        <image src="${w.image}" />
+                        <h4>${w.title}</h4>
+                        <p>${w.author}</p>
+                        </div>`).join('');
+
+        document.querySelector('#wrap').innerHTML =el;
+            
+                
+        }
+    </script>
+
+    <!-- 실습 -->
+    <!-- 주제를 정해서 웹툰 목록을 출력했던 것처럼 자바스크립트의 객체 배열을 만들어서 객체가 가지고 있는 속성값을 반복문을 이용해서 화면상에 출력하시요-->
+
+
+
+    <hr>
+
+    <h3>2번 방법은 언제 필요할까???</h3>
+
+    <button onclick="second();">버튼</button>
+
+    <script>
+        function second(){
+            const webtoon = {
+                "title~" : "캐슬~",
+                "webtoon name" : "캐슬~"
+
+            };
+            console.log(webtoon["title~"]);
+            console.log(webtoon["webtoon name"]);
+        }
+    </script>
+
+
+    <hr>
+
+    <h3>객체가 가지고 있는 속석에 반복문 사용하기</h3>
+
+    <button onclick="loop();">루프</button>
+    <script>
+        function loop(){
+            const human = { 
+                "name" : "홍길동",
+                age : 15,
+                "address" : "한양"
+            };
+            //for loop, for of문은 사용하기가 힘들다.
+            for(let key in human){
+                console.log(key);
+                console.log(human[key]);
+            }
+        }
+    </script>
+
+    <h3>객체의 속성(메소드)</h3>
+
+    <p>
+        객체의 속성 값 중 자료형이 함수자료형인 속성을 메소드라고 함
+    </p>
+
+    <button onclick="method();">메소드</button>
+
+    <script>
+        function method(){
+            const name ='이재준';
+            const arma = {
+                "name" : "야르",
+                "kind" : "아르마딜로",
+                "circle" : function(){ //속성명이 함수명이 되므로 익명함수 구현
+                    alert(`${this.name}가 둥글게둥글게 몸을 맙니다~~`);
+                    // 속성명 또는 변수명을 사용하는데 this키워드를 붙이지 않으면
+                    // 외부에 존재하는 변수가 호출당함
+                }
+            };
+            arma.circle();
+        }
+    </script>
+
+    <h3>실습 </h3>
+
+    이름 : <input type="text" id="name"> <br>
+    국어점수 : <input type="text" id="kor" > <br>
+    영어점수 : <input type="text" id="eng"> <br>
+    <button onclick="info();">확인하기</button>
+    <div id="area9" class="area big"></div>
+    
+
+    <script>   
+ 
+
+  
+        function info(){
+            const name = document.querySelector('#name').value;
+            const koreanScore = document.querySelector('#kor').value;
+            const englishScore = document.querySelector('#eng').value;
+
+            console.log(name.value);
+            console.log(koreanScore);
+            console.log(englishScore);
+            const student = {
+                "name" : name,
+                "kor" : koreanScore,
+                "eng" : englishScore,
+                "getSum" : function(){
+                    return Number(koreanScore) + Number(englishScore);
+                },
+                "getAvg" : function(){
+                    return this.getSum()/2;
+                },
+                "toString" : function(){
+                    return `학생명 : ${this.name} <br>
+                            국어점수 : ${this.kor} <br>
+                            영어점수 : ${this.eng} <br>
+                            합계 : ${this.getSum()} <br>
+                            평균 : ${this.getAvg()} <br>`;
+                }
+            };
+            console.log(student.getAvg());
+            document.querySelector('#area9').innerHTML = student;
+
+            console.log("name" in student);
+            console.log("name2" in student);
+
+            with(student){
+                console.log(kor);
+                console.log(eng);
+            }
+        }
+    </script>
+
+    <h3>* 객체 속성 추가하기 제거하기</h3>
+
+    <button onclick="addProperty();">속성추가하기</button>
+
+    <script>
+        function addProperty(){
+            const student = {};
+            student.name = '홍길동';
+            student.age = 15;
+            student.age = 100;
+            console.log(student);
+            delete student.age;
+            console.log(student);
+        }
+
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

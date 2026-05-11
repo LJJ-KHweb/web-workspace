@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>3번~~~~~~</title>
+    <style>
+        .float{
+            width: 100px;
+            height: 100px;
+            border: 1px solid white;
+            float: left;
+        }
+        body{
+            background: black;
+            color: white;
+        }
+        .test{
+            width: 150px;
+            height: 150px;
+            border-radius: 75px;
+        }
+        .red{
+            background: red;
+            /*display: none;    안보임! : 공간을 차지하지 않음*/   
+            visibility: hidden; /*안보임 공간을 차지함*/
+        }
+        .blue{
+            background: blue;
+        }
+        .green{
+            background: green;
+        }
+        #sinhodeung{
+            border: 1px solid white;
+            width: 150px;
+        }
+
+        .outer{
+            border: 1px solid white;
+            position: relative; /* 자식 요소들의 기준점이 됨 */
+        }
+
+        .position{
+            border: 1px solid yellow;
+        }
+        #p1{
+            width: 300px;
+            height: 300px;
+            background: aqua;
+            position: absolute;
+            left : 100px;
+            top : 10px;
+        }
+
+        #p2{
+            width: 200px;
+            height: 200px;
+            background: blue;
+            position: absolute;
+            left: 150px;
+            top: 70px;
+            transform: rotate(20deg);
+        }
+        #p3{
+            width: 100px;
+            height: 100px;
+            background: purple;
+            position: absolute;
+            left: 80px;
+            top: 90px;
+            transform: rotate(-20deg);
+            
+        }
+        #fix{
+            position: fixed;
+            width: 170;
+            height: 600px;
+
+
+        }
+        .z-test{
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 1px solid white;
+        }
+        #z1{
+            background: lightblue;
+            top:100px;
+            left: 100px;
+            z-index: 2;
+        }
+        #z2{
+            background: aqua;
+            top: 50px;
+            left: 50px;
+            z-index: 1;
+        }
+        #z3{
+            background: goldenrod;
+        }
+    </style>
+</head>
+<body>
+    <h3>float</h3>
+
+    <div class="float">1</div>
+    <div class="float">2</div>
+    <div class="float">3</div>
+    <div class="float">4</div>
+    <div class="float">5</div>
+
+    <br clear="both">
+
+    <h4>이거 사실 되게 안좋음</h4>
+    
+    <hr>
+
+    <h1>배치</h1>
+    
+    <div id="sinhodeung">
+
+    <div class="red test"></div>
+    <div class="blue test"></div>
+    <div class="green test"></div>
+    </div>
+
+    <hr>
+
+    <h3>position</h3>
+
+    <div class="outer">
+        <div class="position" id="p1">1번 요소</div>
+        <div class="position" id="p2">2번 요소</div>
+        <div class="position" id="p3">3번 요소</div>
+    </div>
+    <did = "fix" styple="width:100%, height=20px background:yellow">날따라와라</did>v>
+    
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    
+    <div class="outer">
+        <div id="z1" class="z-test">요소1</div>
+        <div id="z2" class="z-test">요소2</div>
+        <div id="z3" class="z-test">요소3</div>
+    </div>
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

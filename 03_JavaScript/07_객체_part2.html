@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>객체Part2</title>
+    <style>
+        .area{
+            background-color: lemonchiffon;
+            border: 1px solid blanchedalmond;
+            height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <h3>* 생성자 함수</h3>
+    
+    <button onclick="con();">생성자함수</button>
+
+    <script>
+        function con(){
+            //웹툰 객체를 만들고싶다
+            // 이미지 제목 작가명
+
+            const webtoon = {
+                "image" : "",
+                "title" : "",
+                "author" : ""
+            };
+            // 생성자 함수(선언할 때 첫글자를 대문자로 만들어야함 !!)
+            function Webtoon(image, title, author){
+                //눈에는 안보이지만 생성자함수 생성될때 생성되는 것
+                /*
+                this = {
+                    
+                };*/
+
+                this.image = image;
+                this.title = title;
+                this.author = author;
+
+                //return this;
+            }
+
+            const webtoon2 = new Webtoon("이미지경로", "캐슬2", "정연");
+            const webtoon3 = new Webtoon("하하", "호호", "히히");
+
+            console.log(webtoon2);
+            console.log(webtoon3);
+        }
+    </script>
+
+
+    <hr>
+
+    <h3>* Date 객체</h3>
+
+    <button onclick="dateFn();">날짜</button>
+    <div id="area1" class="area"></div>
+
+    <script>
+        function dateFn(){
+            const area = document.querySelector('#area1');
+            //Date 객체
+
+            const date1 = new Date();
+            area.innerHTML = `현재 날짜 및 시간 : ${date1} <br>`;
+            // 2026년 9월 23일로 세팅
+
+            const date2 = new Date(2026,9-1,23);
+            area.innerHTML += `종강일 : ${date2} <br>`;
+            //요일만 알아내고 싶은데?
+            area.innerHTML += `${date1.getDay()}`;
+
+            // 2026년 9월 23일 17시 50분으로 세팅
+            const date3 = new Date(2026, 9-1,23,17,50,0);
+            area.innerHTML += `종강일(시간) : ${date3} <br>`;
+
+            //ms단위까지
+            // 100ms = 1s
+            const date4 = new Date(2026,9-1,23,17,50,0,5000);
+            area.innerHTML += `종강일(시간) : ${date4} <br>`;
+
+            //종강일 까지 디데이 구하기
+            const endDay = new Date(2026,9-1,23);
+            const today = new Date();
+            const dDay = (endDay-today)/(24*60*60*1000);
+            area.innerHTML += `디데이 : ${Math.ceil(dDay)} <br>`;
+
+            // 일자단위로 바꿔야겠다~~
+            // ms =>Day
+            // 1s = 1000ms
+            // 1s = 60 * 1000ms;
+            area.innerHTML += `
+                                ${date1.getFullYear()}<br>
+                                ${date1.getMonth()+1}<br>
+                                ${date1.getDate()}<br>
+                                ${date1.getHours()}<br>
+                                ${date1.getMinutes()}<br>
+                                ${date1.getSeconds()}<br>`;
+        }
+    </script>
+    
+    <h2>브라우저에서 제공하는 인터페이스</h2>
+
+    <p>
+        브라우저 상에서 자바스크립트라는 언어로 브라우저라는 프로그램을 제어할 수 있도록
+        BOM과 DOM이라는 인터페이스가 제공됨 <br><br>
+
+        -BOM(Browser Object Model) : 브라우저 관련 <br>
+        -DOM(Document Object Model) : HTML문서 관련 <br> 
+    </p>
+
+    <hr>
+
+    <h3>window 객체의 메소드</h3>
+
+    <button onclick="openFn();">요즘에도 간혹 이런게 보임</button>
+
+    <script>
+        function openFn(){
+            window.open('http://www.naver.com',"하하",'width=400, height=500');
+        }
+    </script>
+
+    <h4>* window.setTimeout(함수, ms)</h4>
+
+    <button onclick="timeout();">타임아웃</button>
+
+    <script>
+        function timeout(){
+            //alert("안농");
+            window.setTimeout(()=>{
+                alert('안뇽');
+            },7000);
+            const newWindow = open();
+            newWindow.alert('이 버튼을 누르면 3초뒤 창이 닫힘');
+            setTimeout(() => {
+                newWindow.close();
+            }, 3000);
+        };
+        //setTimeout() 지정한 시간에 단한번 핸들러를 수행하는 함수
+        window.onload= () => {
+            setTimeout(()=>{
+               window.open('http://www.naver.com',"하하",'width=400, height=500');
+            },10000)
+        }
+    </script>
+
+    <hr>
+
+    <h4>window.setInterval(함수,ms)</h4>
+
+    <button onclick="timer();">째각</button>
+    <div id="area2" class="area"></div>
+
+    <script>
+        function timer(){
+            const area = document.querySelector('#area2');
+            const value ='ㅋㅋㅋㅋ';
+            let count = 10;
+            
+            setInterval(()=>{
+                //area.innerHTML += value;
+                //area.innerHTML = count--;
+                const date = new Date();
+                let hour = date.getHours();
+                let min = date.getMinutes();
+                let sec = date.getSeconds();
+
+                area.innerHTML = `현재시간 : ${hour} : ${min < 10 ? '0'+min : min} : ${sec < 10 ? '0'+sec : sec} `;
+                //setInterval(function, ms) 지정한 ms간격마다 매번 핸들러를 수행
+            },1000);
+        }
+    </script>
+
+    <hr>
+
+    <h3>BOM</h3>
+
+    <p>location, screen, navigator</p>
+
+    <h4>location 객체</h4>
+
+    <button onclick="console.log(location);">로케이션 확인</button>
+
+    <p>브라우저의 주소 입력창 => URL(herf속성값)</p>
+
+
+    <button onclick="loc();">메카니즘</button>
+
+    <script>
+        function loc(){
+           // location.herf='http://www.naver.com';
+        }
+    </script>
+
+    <!-- 새로고침 -->
+
+    <button onclick="location.herf=location.herf">새로고침</button>
+    <button onclick="location.reload();">aa</button>
+
+
+    <button onclick="console.log(screen)">스크린</button>
+    <button onclick="console.log(navigator)">네비</button>
+
+    <p>screen : 사용자가 보고있는 화면에 대한 정보</p>
+    <p>navigator : 브라우저에 대한 정보</p>
+
+    <h2>* DOM</h2>
+
+    <p>
+        원리 공부하기 <br>
+        -요소 노드(Element Node) : 태그 자체를 의미 <br>
+        -텍스트 노드(Text Node) : 태그의 Content내에 기록되는 내용을 의미<br>
+        
+        텍스트노드가 없는 요소(빈태그) : input, img, br, hr ....<br>
+    </p>
+
+    <div id="area3" class="area"></div>
+    <button onclick="addElement();">요소만들기</button>
+    <script>
+        function addElement(){
+            //동적인 요소 만들기
+            //처음 문서를 로딩할 때 는 존재하지 않다가
+            // 나중에 만들어지는 요소 == 동적인 요소
+
+            // 컨트롤러에서 user01이라는 문자열을 반환해주었다
+            // <h3>조회된문자열</h3>
+
+            const userId = 'user01';
+
+            // 1. 문자열로 만드는 방법
+            //document.querySelector('#area3').innerHTML = `<h3>${userId}</hr>`;
+
+            //2. document 객체가 제공하는 메소드를 통해 "요소 객체"를 만들기
+            const elementNode = document.createElement('h3');
+            console.log(elementNode);
+            const textNode = document.createTextNode(userId);
+            console.log(textNode);
+            elementNode.appendChild(textNode);
+            console.log(elementNode);
+
+            //document.querySelector('#area3').innerHTML = elementNode;
+            document.querySelector('#area3').appendChild(elementNode);
+
+            //나중에 배울 React는 가상 DOM개념을 사용함
+
+            const img = document.createElement('img');
+
+            img.src = "https://image-comic.pstatic.net/webtoon/747269/thumbnail/thumbnail_IMAG21_aabd9952-ff45-47a2-a543-33f19a5c6708.jpg";
+            document.querySelector('#area3').appendChild(img);
+
+
+
+        }
+    </script>
+
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>
